@@ -1,0 +1,6 @@
+Reporting starts,Reporting ends,Campaign name,Campaign delivery,Results,Result indicator,Cost per results,Ad set budget,Ad set budget type,Amount spent (SAR),Impressions,Reach,Ends,Attribution setting
+5/4/2026,6/2/2026,Sales_30april_600sar,completed,1,actions:offsite_conversion.fb_pixel_purchase,56.92,55,Daily,56.92,2331,2095,5/5/2026,"7-day click, 1-day view, or 1-day engaged-view"
+5/4/2026,6/2/2026,Sales_7may_875sar,completed,9,actions:offsite_conversion.fb_pixel_purchase,119.3766667,200,Daily,1074.39,46549,26768,5/13/2026,"7-day click, 1-day view, or 1-day engaged-view"
+5/4/2026,6/2/2026,video views_7may_400sar,inactive,61700,reach,1.30437601,400,Lifetime,80.48,62673,61700,5/10/2026,7-day click or 1-day view
+5/4/2026,6/2/2026,sales_1140sar_12may_lookalike audiance,inactive,,,,Using ad set budget,0,799.13,22463,15009,5/16/2026,"7-day click, 1-day view, or 1-day engaged-view"
+,,,,,,,,,,,,,

@@ -9,424 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --black:#080808;
-  --black2:#0f0f0f;
-  --black3:#161616;
-  --black4:#1e1e1e;
-  --black5:#262626;
-  --white:#f5f3ee;
-  --white2:#cccac4;
-  --white3:#7a7870;
-  --white4:#3a3835;
-  --accent:#ED1F4A;
-  --accent2:#ff3b5c;
-  --red:#e05252;
-  --green:#52c48a;
-  --amber:#e05252;
-  --blue:#5b9bd5;
-  --border:rgba(245,243,238,0.08);
-  --border2:rgba(245,243,238,0.14);
-  --font-display:'Playfair Display',serif;
-  --font-body:'Familjen Grotesk',sans-serif;
-  --r:10px;
-  --r2:16px;
-}
-
-html{font-size:16px;scroll-behavior:smooth}
-body{background:var(--black);color:var(--white);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
-
-/* Grain overlay */
-body::before{
-  content:'';
-  position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none;z-index:9999;opacity:0.35;
-}
-
-/* ── Header ── */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(8,8,8,0.92);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  padding:0 3rem;
-  height:68px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.logo{
-  display:flex;align-items:center;gap:12px;
-  font-family:var(--font-display);font-weight:900;font-size:1.25rem;
-  color:var(--white);text-decoration:none;letter-spacing:-0.02em;
-}
-.logo-mark{
-  width:36px;height:36px;
-  background:var(--accent);
-  border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--black);font-size:18px;font-weight:900;
-  font-family:var(--font-display);
-}
-.header-pill{
-  background:var(--black3);border:1px solid var(--border);
-  border-radius:20px;padding:4px 14px;
-  font-size:12px;color:var(--white3);letter-spacing:0.04em;
-}
-.header-right{display:flex;align-items:center;gap:12px}
-
-/* ── Buttons ── */
-.btn{
-  display:inline-flex;align-items:center;gap:7px;
-  background:transparent;border:1px solid var(--border2);
-  color:var(--white2);padding:8px 18px;
-  border-radius:var(--r);font-family:var(--font-body);
-  font-size:13px;font-weight:500;cursor:pointer;
-  transition:all 0.2s;letter-spacing:0.02em;
-}
-.btn:hover{background:var(--black4);border-color:var(--white4);color:var(--white)}
-.btn-gold{
-  background:var(--accent);border-color:var(--accent);
-  color:var(--black);font-weight:700;
-}
-.btn-gold:hover{background:var(--accent2);border-color:var(--accent2);color:var(--black)}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* ── Hero / Upload Section ── */
-.hero{
-  min-height:calc(100vh - 68px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:4rem 2rem;
-  position:relative;
-}
-.hero::after{
-  content:'';position:absolute;
-  bottom:0;left:50%;transform:translateX(-50%);
-  width:1px;height:80px;
-  background:linear-gradient(to bottom,var(--accent),transparent);
-}
-.hero-eyebrow{
-  font-size:11px;font-weight:600;letter-spacing:0.2em;
-  text-transform:uppercase;color:var(--accent);
-  margin-bottom:1.5rem;
-  display:flex;align-items:center;gap:8px;
-}
-.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:30px;height:1px;background:var(--accent);opacity:0.5}
-.hero-title{
-  font-family:var(--font-display);font-size:clamp(3rem,8vw,6.5rem);
-  font-weight:900;line-height:1.0;letter-spacing:-0.03em;
-  color:var(--white);margin-bottom:1.5rem;
-}
-.hero-title em{color:var(--accent);font-style:italic}
-.hero-sub{
-  font-size:1.1rem;color:var(--white3);max-width:480px;
-  line-height:1.7;margin-bottom:3rem;font-weight:400;
-}
-
-/* Upload zone */
-.upload-zone{
-  width:100%;max-width:560px;
-  border:1.5px dashed var(--border2);
-  border-radius:var(--r2);
-  padding:3rem 2rem;
-  cursor:pointer;
-  transition:all 0.3s;
-  position:relative;
-  background:var(--black2);
-}
-.upload-zone:hover,.upload-zone.drag-over{
-  border-color:var(--accent);
-  background:rgba(237,31,74,0.04);
-}
-.upload-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
-.upload-title{font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:6px}
-.upload-sub{font-size:13px;color:var(--white3);line-height:1.6}
-.upload-platforms{
-  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1.25rem;
-}
-.plat-tag{
-  background:var(--black4);border:1px solid var(--border);
-  border-radius:6px;padding:4px 12px;font-size:11px;
-  color:var(--white3);letter-spacing:0.04em;font-weight:500;
-}
-input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-
-/* ── Loading ── */
-.loading-screen{
-  display:none;
-  position:fixed;inset:0;z-index:200;
-  background:var(--black);
-  flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
-}
-.loading-screen.active{display:flex}
-.loader{
-  width:48px;height:48px;
-  border:2px solid var(--black4);
-  border-top:2px solid var(--accent);
-  border-radius:50%;
-  animation:spin 0.8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-text{font-size:1rem;color:var(--white2);font-weight:500;letter-spacing:0.05em}
-
-/* ── Dashboard ── */
-#dashboard{display:none}
-
-/* Section labels */
-.section-eyebrow{
-  font-size:10px;font-weight:700;letter-spacing:0.2em;
-  text-transform:uppercase;color:var(--accent);
-  margin-bottom:0.6rem;
-}
-.section-title{
-  font-family:var(--font-display);
-  font-size:1.6rem;font-weight:700;
-  color:var(--white);letter-spacing:-0.02em;
-  margin-bottom:1.5rem;
-}
-
-/* Container */
-.container{max-width:1380px;margin:0 auto;padding:0 2.5rem}
-.dash-body{padding:3rem 0 5rem}
-
-/* File info bar */
-.file-bar{
-  background:var(--black3);border:1px solid var(--border);
-  border-radius:var(--r);padding:0.9rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:2.5rem;flex-wrap:wrap;gap:0.75rem;
-}
-.file-meta{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
-.file-name{font-weight:600;color:var(--white);font-size:14px}
-.file-detail{font-size:12px;color:var(--white3)}
-.platform-badge{
-  background:var(--accent);color:var(--black);
-  padding:3px 10px;border-radius:5px;
-  font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
-}
-
-/* KPI grid */
-.kpi-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:1px;
-  border:1px solid var(--border);border-radius:var(--r2);
-  overflow:hidden;margin-bottom:2.5rem;
-  background:var(--border);
-}
-.kpi{
-  background:var(--black2);
-  padding:1.75rem 1.5rem;
-  position:relative;overflow:hidden;
-  transition:background 0.2s;
-}
-.kpi:hover{background:var(--black3)}
-.kpi::after{
-  content:'';position:absolute;
-  top:0;left:0;right:0;height:1.5px;
-  background:var(--accent);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform 0.4s ease;
-}
-.kpi:hover::after{transform:scaleX(1)}
-.kpi-label{
-  font-size:10px;font-weight:700;letter-spacing:0.15em;
-  text-transform:uppercase;color:var(--white3);margin-bottom:10px;
-}
-.kpi-value{
-  font-family:var(--font-display);font-size:2.2rem;
-  font-weight:700;color:var(--white);line-height:1;
-  letter-spacing:-0.02em;
-}
-.kpi-unit{font-size:12px;color:var(--white3);margin-top:6px}
-.kpi-flag{
-  display:inline-block;font-size:10px;
-  padding:2px 8px;border-radius:4px;margin-top:8px;font-weight:600;
-}
-.flag-good{background:rgba(82,196,138,0.12);color:var(--green)}
-.flag-warn{background:rgba(212,168,71,0.12);color:var(--red)}
-.flag-bad{background:rgba(224,82,82,0.12);color:var(--red)}
-
-/* Charts */
-.charts-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1.5rem;margin-bottom:1.5rem;
-}
-.charts-grid-3{
-  display:grid;grid-template-columns:1fr 1fr 1fr;
-  gap:1.5rem;margin-bottom:1.5rem;
-}
-.chart-card{
-  background:var(--black2);
-  border:1px solid var(--border);
-  border-radius:var(--r2);
-  padding:1.75rem;
-  position:relative;overflow:hidden;
-}
-.chart-card::before{
-  content:'';position:absolute;
-  top:0;left:0;width:3px;height:100%;
-  background:linear-gradient(to bottom,var(--accent),transparent);
-}
-.chart-head{margin-bottom:1.25rem}
-.chart-title{
-  font-family:var(--font-display);
-  font-size:1.05rem;font-weight:700;
-  color:var(--white);letter-spacing:-0.01em;
-}
-.chart-desc{font-size:12px;color:var(--white3);margin-top:3px}
-.canvas-wrap{position:relative;width:100%}
-
-/* Insights */
-.insights-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:1rem;margin-bottom:2.5rem;
-}
-.insight{
-  background:var(--black2);border:1px solid var(--border);
-  border-radius:var(--r2);padding:1.25rem 1.5rem;
-  display:flex;gap:1rem;align-items:flex-start;
-  transition:transform 0.2s,border-color 0.2s;
-}
-.insight:hover{transform:translateY(-2px);border-color:var(--border2)}
-.insight-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
-.insight-title{font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px}
-.insight-body{font-size:12px;color:var(--white3);line-height:1.6}
-.insight-success{border-left:3px solid var(--green)}
-.insight-warning{border-left:3px solid var(--red)}
-.insight-danger{border-left:3px solid var(--red)}
-
-/* Table */
-.table-card{
-  background:var(--black2);border:1px solid var(--border);
-  border-radius:var(--r2);overflow:hidden;margin-bottom:2rem;
-}
-.table-head{
-  padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:1rem;
-}
-.table-title{
-  font-family:var(--font-display);font-size:1.15rem;
-  font-weight:700;color:var(--white);
-}
-.search-wrap{position:relative}
-.search-wrap::before{
-  content:'⌕';position:absolute;left:10px;top:50%;
-  transform:translateY(-50%);font-size:16px;
-  color:var(--white3);pointer-events:none;
-}
-.search-input{
-  background:var(--black3);border:1px solid var(--border2);
-  color:var(--white);padding:7px 12px 7px 32px;
-  border-radius:var(--r);font-family:var(--font-body);
-  font-size:13px;width:220px;transition:border-color 0.2s;
-}
-.search-input:focus{outline:none;border-color:var(--accent)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{
-  padding:10px 16px;text-align:left;
-  font-size:10px;font-weight:700;color:var(--white3);
-  text-transform:uppercase;letter-spacing:0.1em;
-  border-bottom:1px solid var(--border);
-  background:var(--black3);white-space:nowrap;
-  cursor:pointer;user-select:none;transition:color 0.15s;
-}
-thead th:hover{color:var(--white)}
-tbody tr{transition:background 0.1s;border-bottom:1px solid var(--border)}
-tbody tr:hover{background:var(--black3)}
-tbody tr:last-child{border-bottom:none}
-tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
-.td-name{font-weight:600;color:var(--white);max-width:200px}
-.td-name small{display:block;font-size:11px;color:var(--white3);font-weight:400;margin-top:2px}
-.badge{
-  display:inline-block;font-size:10px;font-weight:700;
-  padding:3px 9px;border-radius:4px;letter-spacing:0.04em;text-transform:uppercase;
-}
-.badge-active{background:rgba(82,196,138,0.12);color:var(--green)}
-.badge-completed{background:rgba(91,155,213,0.12);color:var(--blue)}
-.badge-inactive,.badge-paused{background:rgba(122,120,112,0.15);color:var(--white3)}
-.num-good{color:var(--green);font-weight:700}
-.num-bad{color:var(--red);font-weight:700}
-.num-warn{color:var(--red);font-weight:700}
-.table-footer{
-  padding:10px 16px;
-  font-size:12px;color:var(--white3);
-  border-top:1px solid var(--border);
-}
-
-/* Export */
-.export-row{
-  display:flex;gap:10px;flex-wrap:wrap;
-  margin-bottom:2rem;align-items:center;
-}
-.export-label{
-  font-size:11px;font-weight:700;letter-spacing:0.15em;
-  text-transform:uppercase;color:var(--white3);margin-right:4px;
-}
-
-/* Filters */
-.filters-bar{
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:1.75rem;flex-wrap:wrap;
-}
-.filter-btn{
-  background:transparent;border:1px solid var(--border);
-  color:var(--white3);padding:5px 14px;
-  border-radius:20px;font-size:12px;font-weight:500;
-  font-family:var(--font-body);cursor:pointer;
-  transition:all 0.15s;letter-spacing:0.02em;
-}
-.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
-.filter-btn.active{background:var(--accent);border-color:var(--accent);color:var(--black);font-weight:700}
-
-/* Divider */
-.section-divider{
-  height:1px;background:var(--border);
-  margin:2.5rem 0;position:relative;
-}
-.section-divider::after{
-  content:'';position:absolute;
-  left:0;top:0;width:80px;height:1px;
-  background:var(--accent);
-}
-
-/* Toast */
-.toast{
-  position:fixed;bottom:2rem;right:2rem;z-index:500;
-  background:var(--black3);border:1px solid var(--border2);
-  border-radius:var(--r);padding:12px 18px;
-  font-size:13px;color:var(--white);font-weight:500;
-  transform:translateY(80px);opacity:0;
-  transition:all 0.3s;pointer-events:none;
-}
-.toast.show{transform:translateY(0);opacity:1}
-
-/* Responsive */
-@media(max-width:900px){
-  .charts-grid,.charts-grid-3{grid-template-columns:1fr}
-  header{padding:0 1.25rem}
-  .container{padding:0 1.25rem}
-  .hero-title{font-size:clamp(2.5rem,10vw,4rem)}
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-}
-
-/* Animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.animate{animation:fadeUp 0.5s ease both}
-.delay-1{animation-delay:0.05s}
-.delay-2{animation-delay:0.1s}
-.delay-3{animation-delay:0.15s}
-.delay-4{animation-delay:0.2s}
-.delay-5{animation-delay:0.25s}
-.delay-6{animation-delay:0.3s}
-.delay-7{animation-delay:0.35s}
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
+<link rel="stylesheet" href="/styles.css"/>
 </head>
 <body>
 
@@ -450,7 +33,7 @@ tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
     </div>
   </a>
   <div class="header-right">
-    <span class="header-pill">Beta v1.0</span>
+    <span class="header-pill">Beta v2.0</span>
     <button class="btn" id="newUploadBtn" onclick="resetApp()" style="display:none" aria-label="Upload new file">
       + New Report
     </button>
@@ -521,33 +104,54 @@ tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
 
     <div class="section-divider"></div>
 
-    <!-- Charts row 1 -->
+    <!-- Charts -->
     <div class="section-eyebrow">Performance Charts</div>
     <h2 class="section-title">Visual breakdown</h2>
 
     <div class="charts-grid">
       <div class="chart-card animate">
         <div class="chart-head">
-          <div class="chart-title">Spend vs Results</div>
-          <div class="chart-desc">Budget allocation against conversions per campaign</div>
+          <div class="chart-title">Spend by Campaign</div>
+          <div class="chart-desc">Budget allocation across campaigns</div>
         </div>
         <div class="canvas-wrap" style="height:260px">
-          <canvas id="spendChart" role="img" aria-label="Spend versus results bar chart"></canvas>
+          <canvas id="spendChart" role="img" aria-label="Spend by campaign bar chart"></canvas>
         </div>
       </div>
       <div class="chart-card animate delay-1">
         <div class="chart-head">
-          <div class="chart-title">Cost per Result (CPP)</div>
-          <div class="chart-desc">Lower is better — green under target, red above</div>
+          <div class="chart-title">Results by Campaign</div>
+          <div class="chart-desc">Conversions delivered per campaign</div>
         </div>
         <div class="canvas-wrap" style="height:260px">
-          <canvas id="cppChart" role="img" aria-label="Cost per result comparison chart"></canvas>
+          <canvas id="resultsChart" role="img" aria-label="Results by campaign bar chart"></canvas>
         </div>
       </div>
     </div>
 
     <div class="charts-grid">
       <div class="chart-card animate delay-2">
+        <div class="chart-head">
+          <div class="chart-title">Cost per Acquisition (CPA)</div>
+          <div class="chart-desc">Lower is better — green under target, red above</div>
+        </div>
+        <div class="canvas-wrap" style="height:260px">
+          <canvas id="cpaChart" role="img" aria-label="Cost per acquisition comparison chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card animate delay-3">
+        <div class="chart-head">
+          <div class="chart-title">CPM by Campaign</div>
+          <div class="chart-desc">Cost per 1,000 impressions — benchmark: under 30 SAR is healthy</div>
+        </div>
+        <div class="canvas-wrap" style="height:260px">
+          <canvas id="cpmChart" role="img" aria-label="CPM by campaign bar chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card animate delay-4">
         <div class="chart-head">
           <div class="chart-title">Reach vs Impressions</div>
           <div class="chart-desc">Unique people reached vs total ad views (frequency indicator)</div>
@@ -556,25 +160,13 @@ tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
           <canvas id="reachChart" role="img" aria-label="Reach and impressions chart"></canvas>
         </div>
       </div>
-      <div class="chart-card animate delay-3">
+      <div class="chart-card animate delay-5">
         <div class="chart-head">
-          <div class="chart-title">Spend Distribution</div>
-          <div class="chart-desc">Where your budget went across campaigns</div>
+          <div class="chart-title">Platform Breakdown</div>
+          <div class="chart-desc">Spend distribution across platforms</div>
         </div>
         <div class="canvas-wrap" style="height:240px">
-          <canvas id="pieChart" role="img" aria-label="Spend distribution donut chart"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <div class="charts-grid" style="grid-template-columns:1fr">
-      <div class="chart-card animate delay-4">
-        <div class="chart-head">
-          <div class="chart-title">CPM by Campaign</div>
-          <div class="chart-desc">Cost per 1,000 impressions — benchmark: under 30 SAR is healthy</div>
-        </div>
-        <div class="canvas-wrap" style="height:200px">
-          <canvas id="cpmChart" role="img" aria-label="CPM by campaign bar chart"></canvas>
+          <canvas id="platformChart" role="img" aria-label="Platform spend breakdown donut chart"></canvas>
         </div>
       </div>
     </div>
@@ -614,10 +206,12 @@ tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
                 <th tabindex="0" data-col="spend">Spend</th>
                 <th tabindex="0" data-col="impressions">Impressions</th>
                 <th tabindex="0" data-col="reach">Reach</th>
+                <th tabindex="0" data-col="clicks">Clicks</th>
+                <th tabindex="0" data-col="ctr">CTR</th>
                 <th tabindex="0" data-col="frequency">Freq.</th>
                 <th tabindex="0" data-col="cpm">CPM</th>
                 <th tabindex="0" data-col="results">Results</th>
-                <th tabindex="0" data-col="cpp">CPP</th>
+                <th tabindex="0" data-col="cpp">CPA</th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -642,418 +236,6 @@ tbody td{padding:12px 16px;color:var(--white2);vertical-align:middle}
 <!-- Toast -->
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
-<script>
-// ── State ──────────────────────────────────────────────────────────────────
-const API = window.location.origin;
-let DATA = null;
-let filteredCampaigns = [];
-let sortCol = null, sortDir = 'desc';
-let charts = {};
-
-// ── Upload ─────────────────────────────────────────────────────────────────
-const heroInput = document.getElementById('heroFileInput');
-const uploadZone = document.getElementById('uploadZone');
-
-heroInput.addEventListener('change', e => {
-  if (e.target.files.length) {
-    handleFiles(e.target.files);
-    e.target.value = ''; // Reset so the same file can be re-uploaded
-  }
-});
-
-// Header "Upload CSV" button — works from both hero and dashboard
-const headerInput = document.getElementById('headerFileInput');
-headerInput.addEventListener('change', e => {
-  if (e.target.files.length) {
-    handleFiles(e.target.files);
-    e.target.value = '';
-  }
-});
-
-uploadZone.addEventListener('dragover', e => {
-  e.preventDefault(); uploadZone.classList.add('drag-over');
-});
-uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
-uploadZone.addEventListener('drop', e => {
-  e.preventDefault(); uploadZone.classList.remove('drag-over');
-  if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
-});
-uploadZone.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); heroInput.click(); }
-});
-
-async function handleFiles(files) {
-  showLoading('Parsing your campaigns…');
-  try {
-    let result;
-    if (files.length === 1) {
-      const fd = new FormData();
-      fd.append('file', files[0]);
-      const r = await fetch(`${API}/upload`, { method: 'POST', body: fd });
-      if (!r.ok) {
-        let detail = 'Upload failed';
-        try { const e = await r.json(); detail = e.detail || detail; } catch {}
-        throw new Error(detail);
-      }
-      result = await r.json();
-    } else {
-      const fd = new FormData();
-      Array.from(files).forEach(f => fd.append('files', f));
-      const r = await fetch(`${API}/upload/multi`, { method: 'POST', body: fd });
-      if (!r.ok) {
-        let detail = 'Upload failed';
-        try { const e = await r.json(); detail = e.detail || detail; } catch {}
-        throw new Error(detail);
-      }
-      result = await r.json();
-      result.filename = `${files.length} files`;
-      result.platform = 'multi';
-    }
-    DATA = result;
-    renderDashboard();
-  } catch (err) {
-    hideLoading();
-    console.error('Upload error:', err.message);
-    if (err.message === 'Failed to fetch' || err.name === 'TypeError') {
-      showToast('⚠️ API unreachable — showing demo data');
-      DATA = getDemoData();
-      renderDashboard();
-    } else {
-      showToast('❌ ' + err.message);
-    }
-  }
-}
-
-function getDemoData() {
-  return {
-    filename: 'demo_campaigns.csv', platform: 'meta', rows: 5,
-    summary: { total_spend: 2506.34, total_impressions: 149217, total_reach: 113887, total_results: 11, avg_cpp: 169, avg_frequency: 1.31, avg_cpm: 16.8, total_campaigns: 5 },
-    insights: [
-      { type: 'success', icon: '🏆', title: 'Best Performer', body: 'Sales_7may: 9 purchases at 119 SAR each — most efficient campaign' },
-      { type: 'danger', icon: '⚠️', title: 'Budget with Zero Results', body: '1 campaign spent 799 SAR with no conversions — check pixel setup' },
-      { type: 'warning', icon: '💸', title: 'Expensive Conversion', body: 'Sales_20may: 495 SAR for 1 purchase — 4× worse than best campaign' },
-      { type: 'success', icon: '📺', title: 'Excellent Awareness Value', body: 'Video views: 61,700 reach for only 80 SAR — CPM of 1.3 SAR' },
-    ],
-    campaigns: [
-      { campaign_name: 'Sales_30april_600sar', status: 'completed', platform: 'Meta', spend: 56.92, impressions: 2331, reach: 2095, results: 1, cpp: 56.92, cpm: 24.4, frequency: 1.11 },
-      { campaign_name: 'Sales_7may_875sar', status: 'completed', platform: 'Meta', spend: 1074.39, impressions: 46549, reach: 26768, results: 9, cpp: 119.38, cpm: 23.1, frequency: 1.74 },
-      { campaign_name: 'video views_7may_400sar', status: 'inactive', platform: 'Meta', spend: 80.48, impressions: 62673, reach: 61700, results: null, cpp: null, cpm: 1.3, frequency: 1.02 },
-      { campaign_name: 'sales_1140sar_lookalike', status: 'inactive', platform: 'Meta', spend: 799.13, impressions: 22463, reach: 15009, results: 0, cpp: null, cpm: 35.6, frequency: 1.5 },
-      { campaign_name: 'Sales_20may_850sar', status: 'inactive', platform: 'Meta', spend: 495.42, impressions: 15201, reach: 8315, results: 1, cpp: 495.42, cpm: 32.6, frequency: 1.83 },
-    ],
-    chart_data: {
-      spend_by_campaign: [
-        { name: 'Sales_30april', value: 56.92 }, { name: 'Sales_7may', value: 1074.39 },
-        { name: 'Video views', value: 80.48 }, { name: 'Lookalike', value: 799.13 },
-        { name: 'Sales_20may', value: 495.42 },
-      ],
-      impressions_by_campaign: [
-        { name: 'Sales_30april', impressions: 2331, reach: 2095 }, { name: 'Sales_7may', impressions: 46549, reach: 26768 },
-        { name: 'Video views', impressions: 62673, reach: 61700 }, { name: 'Lookalike', impressions: 22463, reach: 15009 },
-        { name: 'Sales_20may', impressions: 15201, reach: 8315 },
-      ],
-      cpp_comparison: [
-        { name: 'Sales_30april', value: 56.92 }, { name: 'Sales_7may', value: 119.38 }, { name: 'Sales_20may', value: 495.42 },
-      ],
-      cpm_comparison: [
-        { name: 'Sales_30april', value: 24.4 }, { name: 'Sales_7may', value: 23.1 },
-        { name: 'Video views', value: 1.3 }, { name: 'Lookalike', value: 35.6 }, { name: 'Sales_20may', value: 32.6 },
-      ],
-      spend_distribution: [
-        { name: 'Sales_30april', value: 56.92 }, { name: 'Sales_7may', value: 1074.39 },
-        { name: 'Video views', value: 80.48 }, { name: 'Lookalike', value: 799.13 },
-        { name: 'Sales_20may', value: 495.42 },
-      ],
-    }
-  };
-}
-
-// ── One-time event listeners (attached after DOM ready) ────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  // Search
-  document.getElementById('tableSearch').addEventListener('input', e => {
-    const q = e.target.value.toLowerCase();
-    filteredCampaigns = (DATA?.campaigns || []).filter(c =>
-      (c.campaign_name || '').toLowerCase().includes(q) ||
-      (c.platform || '').toLowerCase().includes(q)
-    );
-    renderTable();
-  });
-
-  // Filters
-  document.querySelectorAll('[data-filter]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      filteredCampaigns = f === 'all' ? [...(DATA?.campaigns || [])]
-        : (DATA?.campaigns || []).filter(c => (c.status || '').toLowerCase() === f);
-      renderTable();
-    });
-  });
-
-  // Table sort
-  document.querySelectorAll('thead th[data-col]').forEach(th => {
-    th.addEventListener('click', () => {
-      const col = th.dataset.col;
-      sortDir = sortCol === col && sortDir === 'asc' ? 'desc' : 'asc';
-      sortCol = col;
-      filteredCampaigns.sort((a, b) => {
-        let av = a[col] ?? (sortDir === 'asc' ? Infinity : -Infinity);
-        let bv = b[col] ?? (sortDir === 'asc' ? Infinity : -Infinity);
-        if (typeof av === 'string') av = av.toLowerCase();
-        if (typeof bv === 'string') bv = bv.toLowerCase();
-        return sortDir === 'asc' ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
-      });
-      renderTable();
-    });
-  });
-});
-
-// ── Render Dashboard ───────────────────────────────────────────────────────
-function renderDashboard() {
-  hideLoading();
-  document.getElementById('heroSection').style.display = 'none';
-  document.getElementById('dashboard').style.display = 'block';
-  document.getElementById('newUploadBtn').style.display = 'flex';
-
-  // Reset search input and filters on each new upload
-  document.getElementById('tableSearch').value = '';
-  document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-  const allFilter = document.querySelector('[data-filter="all"]');
-  if (allFilter) allFilter.classList.add('active');
-
-  // File bar
-  document.getElementById('fileName').textContent = DATA.filename || 'Report';
-  document.getElementById('platformBadge').textContent = (DATA.platform || 'Multi').toUpperCase();
-  document.getElementById('fileDetail').textContent = `${DATA.rows || DATA.campaigns?.length || 0} campaigns`;
-
-  renderKPIs();
-  renderInsights();
-  renderCharts();
-  filteredCampaigns = [...(DATA.campaigns || [])];
-  renderTable();
-}
-
-function renderKPIs() {
-  const s = DATA.summary || {};
-  const kpis = [
-    { label: 'Total Spend', value: fmt(s.total_spend), unit: 'SAR', flag: null },
-    { label: 'Impressions', value: fmtK(s.total_impressions), unit: 'total views', flag: null },
-    { label: 'Reach', value: fmtK(s.total_reach), unit: 'unique people', flag: null },
-    { label: 'Results', value: fmt(s.total_results, 0), unit: 'conversions', flag: null },
-    { label: 'Avg CPP', value: fmt(s.avg_cpp), unit: 'SAR / result', flag: s.avg_cpp < 150 ? 'good' : s.avg_cpp < 300 ? 'warn' : 'bad' },
-    { label: 'Frequency', value: fmt(s.avg_frequency, 2), unit: 'impressions/person', flag: s.avg_frequency < 3 ? 'good' : 'warn' },
-    { label: 'Avg CPM', value: fmt(s.avg_cpm, 1), unit: 'SAR per 1K', flag: s.avg_cpm < 25 ? 'good' : s.avg_cpm < 40 ? 'warn' : 'bad' },
-    { label: 'Campaigns', value: s.total_campaigns || 0, unit: 'total', flag: null },
-  ];
-  const grid = document.getElementById('kpiGrid');
-  grid.innerHTML = kpis.map((k, i) => `
-    <div class="kpi animate delay-${i}" tabindex="0" aria-label="${k.label}: ${k.value} ${k.unit}">
-      <div class="kpi-label">${k.label}</div>
-      <div class="kpi-value">${k.value}</div>
-      <div class="kpi-unit">${k.unit}</div>
-      ${k.flag ? `<div class="kpi-flag flag-${k.flag}">${k.flag === 'good' ? '✓ Good' : k.flag === 'warn' ? '⚠ Watch' : '✗ High'}</div>` : ''}
-    </div>
-  `).join('');
-}
-
-function renderInsights() {
-  const grid = document.getElementById('insightsGrid');
-  const ins = DATA.insights || [];
-  if (!ins.length) { grid.style.display = 'none'; return; }
-  grid.innerHTML = ins.map(i => `
-    <div class="insight insight-${i.type === 'success' ? 'success' : i.type === 'danger' ? 'danger' : 'warning'}" tabindex="0">
-      <div class="insight-icon" aria-hidden="true">${i.icon}</div>
-      <div>
-        <div class="insight-title">${i.title}</div>
-        <div class="insight-body">${i.body}</div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderCharts() {
-  Object.values(charts).forEach(c => c.destroy());
-  charts = {};
-  const cd = DATA.chart_data || {};
-  const PALETTE = ['#ED1F4A','#ff3b5c','#5b9bd5','#52c48a','#e05252','#e05252','#9b8fd1','#52c4b8'];
-
-  // Spend chart
-  if (cd.spend_by_campaign?.length) {
-    charts.spend = new Chart(document.getElementById('spendChart'), {
-      type: 'bar',
-      data: {
-        labels: cd.spend_by_campaign.map(d => d.name),
-        datasets: [{ label: 'Spend (SAR)', data: cd.spend_by_campaign.map(d => d.value), backgroundColor: PALETTE[0], borderRadius: 4 }]
-      },
-      options: chartOpts({ legend: false })
-    });
-  }
-
-  // CPP chart
-  if (cd.cpp_comparison?.length) {
-    charts.cpp = new Chart(document.getElementById('cppChart'), {
-      type: 'bar',
-      data: {
-        labels: cd.cpp_comparison.map(d => d.name),
-        datasets: [{ label: 'CPP (SAR)', data: cd.cpp_comparison.map(d => d.value),
-          backgroundColor: cd.cpp_comparison.map(d => d.value < 150 ? '#52c48a' : d.value < 300 ? '#e05252' : '#e05252'),
-          borderRadius: 4 }]
-      },
-      options: chartOpts({ indexAxis: 'y', legend: false })
-    });
-  }
-
-  // Reach chart
-  if (cd.impressions_by_campaign?.length) {
-    charts.reach = new Chart(document.getElementById('reachChart'), {
-      type: 'bar',
-      data: {
-        labels: cd.impressions_by_campaign.map(d => d.name),
-        datasets: [
-          { label: 'Impressions', data: cd.impressions_by_campaign.map(d => d.impressions), backgroundColor: PALETTE[0], borderRadius: 3 },
-          { label: 'Reach', data: cd.impressions_by_campaign.map(d => d.reach), backgroundColor: PALETTE[2], borderRadius: 3 }
-        ]
-      },
-      options: chartOpts({ ticks_callback: v => fmtK(v) })
-    });
-  }
-
-  // Pie chart
-  if (cd.spend_distribution?.length) {
-    charts.pie = new Chart(document.getElementById('pieChart'), {
-      type: 'doughnut',
-      data: {
-        labels: cd.spend_distribution.map(d => d.name),
-        datasets: [{ data: cd.spend_distribution.map(d => d.value), backgroundColor: PALETTE, borderWidth: 0, hoverOffset: 10 }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '62%',
-        plugins: { legend: { display: true, position: 'right', labels: { color: '#7a7870', font: { size: 11, family: "'Familjen Grotesk'" }, padding: 12, boxWidth: 12, boxHeight: 12 } }, tooltip: tooltipConfig() }
-      }
-    });
-  }
-
-  // CPM chart
-  if (cd.cpm_comparison?.length) {
-    charts.cpm = new Chart(document.getElementById('cpmChart'), {
-      type: 'bar',
-      data: {
-        labels: cd.cpm_comparison.map(d => d.name),
-        datasets: [{ label: 'CPM (SAR)', data: cd.cpm_comparison.map(d => d.value),
-          backgroundColor: cd.cpm_comparison.map(d => d.value < 20 ? '#52c48a' : d.value < 35 ? '#e05252' : '#e05252'),
-          borderRadius: 4 }]
-      },
-      options: chartOpts({ legend: false })
-    });
-  }
-}
-
-function chartOpts(opts = {}) {
-  return {
-    responsive: true, maintainAspectRatio: false,
-    indexAxis: opts.indexAxis || 'x',
-    animation: { duration: 700 },
-    plugins: {
-      legend: opts.legend === false ? { display: false } : { display: true, labels: { color: '#7a7870', font: { size: 11, family: "'Familjen Grotesk'" }, boxWidth: 12, boxHeight: 12 } },
-      tooltip: tooltipConfig()
-    },
-    scales: {
-      x: { grid: { color: 'rgba(245,243,238,0.04)' }, ticks: { color: '#7a7870', font: { size: 11 }, callback: opts.ticks_callback || undefined, autoSkip: false, maxRotation: 30 } },
-      y: { grid: { color: 'rgba(245,243,238,0.04)' }, ticks: { color: '#7a7870', font: { size: 11 } } }
-    }
-  };
-}
-
-function tooltipConfig() {
-  return {
-    backgroundColor: '#161616', titleColor: '#f5f3ee',
-    bodyColor: '#7a7870', borderColor: 'rgba(245,243,238,0.1)',
-    borderWidth: 1, padding: 10,
-    titleFont: { family: "'Familjen Grotesk'", weight: '600', size: 12 },
-    bodyFont: { family: "'Familjen Grotesk'", size: 12 }
-  };
-}
-
-function renderTable() {
-  const tbody = document.getElementById('tableBody');
-  const footer = document.getElementById('tableFooter');
-  tbody.innerHTML = '';
-  filteredCampaigns.forEach(c => {
-    const status = (c.status || 'unknown').toLowerCase();
-    const badgeClass = status.includes('active') && !status.includes('in') ? 'badge-active' : status.includes('complet') ? 'badge-completed' : 'badge-inactive';
-    const cppClass = c.cpp == null ? '' : c.cpp < 150 ? 'num-good' : c.cpp < 300 ? 'num-warn' : 'num-bad';
-    const cpmClass = c.cpm == null ? '' : c.cpm < 20 ? 'num-good' : c.cpm < 35 ? '' : 'num-bad';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><div class="td-name">${c.campaign_name || '—'}<small>${c.platform || ''}</small></div></td>
-      <td><span class="badge" style="background:rgba(237,31,74,0.1);color:var(--accent)">${c.platform || '—'}</span></td>
-      <td><span class="badge ${badgeClass}">${c.status || '—'}</span></td>
-      <td><strong>${c.spend != null ? fmt(c.spend) + ' SAR' : '—'}</strong></td>
-      <td>${c.impressions != null ? fmtN(c.impressions) : '—'}</td>
-      <td>${c.reach != null ? fmtN(c.reach) : '—'}</td>
-      <td>${c.frequency != null ? Number(c.frequency).toFixed(2) : '—'}</td>
-      <td class="${cpmClass}">${c.cpm != null ? Number(c.cpm).toFixed(1) : '—'}</td>
-      <td>${c.results != null ? c.results : '—'}</td>
-      <td class="${cppClass}">${c.cpp != null ? fmt(c.cpp) + ' SAR' : c.results === 0 ? '<span class="num-bad">∞</span>' : '—'}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-  footer.textContent = `Showing ${filteredCampaigns.length} of ${(DATA.campaigns || []).length} campaigns`;
-}
-
-// ── Utilities ─────────────────────────────────────────────────────────────
-function fmt(n, d = 2) { if (n == null || isNaN(n)) return '—'; return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-function fmtN(n) { if (n == null) return '—'; return Number(n).toLocaleString('en-US'); }
-function fmtK(n) { if (n == null) return '—'; return n >= 1000000 ? (n/1000000).toFixed(1) + 'M' : n >= 1000 ? (n/1000).toFixed(0) + 'K' : n; }
-
-function exportCSV() {
-  const cols = ['campaign_name','platform','status','spend','impressions','reach','frequency','cpm','results','cpp'];
-  const header = cols.join(',');
-  const rows = (DATA.campaigns || []).map(c => cols.map(k => { const v = c[k]; return v == null ? '' : `"${v}"`; }).join(','));
-  const blob = new Blob([header + '\n' + rows.join('\n')], { type: 'text/csv' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = `neop_digital_report_${new Date().toISOString().slice(0,10)}.csv`; a.click();
-  showToast('✅ CSV downloaded');
-}
-
-function copyJSON() {
-  navigator.clipboard.writeText(JSON.stringify(DATA.campaigns, null, 2));
-  const btn = document.getElementById('copyJsonBtn');
-  btn.textContent = '✅ Copied!'; setTimeout(() => btn.textContent = '📋 Copy JSON', 2000);
-  showToast('Copied to clipboard');
-}
-
-function copySummary() {
-  const s = DATA.summary || {};
-  const text = `neop digital Report Summary\n─────────────────────\nSpend: ${fmt(s.total_spend)} SAR\nImpressions: ${fmtN(s.total_impressions)}\nReach: ${fmtN(s.total_reach)}\nResults: ${s.total_results}\nAvg CPP: ${fmt(s.avg_cpp)} SAR\nFrequency: ${fmt(s.avg_frequency, 2)}\nCPM: ${fmt(s.avg_cpm, 1)} SAR`;
-  navigator.clipboard.writeText(text);
-  const btn = document.getElementById('copyStatsBtn');
-  btn.textContent = '✅ Copied!'; setTimeout(() => btn.textContent = '📊 Summary Stats', 2000);
-  showToast('Summary copied');
-}
-
-function showLoading(msg = 'Analyzing…') {
-  document.getElementById('loadingText').textContent = msg;
-  document.getElementById('loadingScreen').classList.add('active');
-}
-function hideLoading() { document.getElementById('loadingScreen').classList.remove('active'); }
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-function resetApp() {
-  DATA = null; filteredCampaigns = [];
-  Object.values(charts).forEach(c => c.destroy()); charts = {};
-  document.getElementById('heroSection').style.display = '';
-  document.getElementById('dashboard').style.display = 'none';
-  document.getElementById('newUploadBtn').style.display = 'none';
-  document.getElementById('heroFileInput').value = '';
-}
-</script>
+<script src="/app.js"></script>
 </body>
 </html>
